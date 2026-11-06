@@ -25,7 +25,7 @@ import frc.robot.utils.LimelightHelpers.PoseEstimate;
 public class VisionSub extends SubsystemBase {
 
   /*
-   * THIS CODE HAS BEEN COPIED FROM 2025 VISION. NEEDS TO BE UPDATED
+   * THIS CODE HAS BEEN COPIED FROM 2025 VISION. NEEDS TO BE UPDATED. DON'T COPY TO 2027!
    */
 
   private static String LEFT = "limelight-left";
