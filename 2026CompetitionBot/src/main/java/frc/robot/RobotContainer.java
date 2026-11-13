@@ -24,7 +24,6 @@ import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.RunCommand;
-import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.StartEndCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.AimCmd;
@@ -70,15 +69,14 @@ public class RobotContainer {
 
   private Instant m_stopVibratingTime = null;
 
+  public final ShooterAimingCalcs m_shooterAimingCalcs = new ShooterAimingCalcs();
+
   // The robot's subsystems and commands are defined here
-  public final CanSub m_canSub = new CanSub(1); // TODO:  Can we remove this?
+  public final CanSub m_canSub = new CanSub(1);
   public final DrivetrainSub m_drivetrainSub = TunerConstants.createDrivetrain();
   public final HopperSub m_hopperSub = new HopperSub(m_canSub);
   public final IntakeSub m_intakeSub = new IntakeSub();
   public final VisionSub m_visionSub = new VisionSub(m_drivetrainSub);
-
-  public final ShooterAimingCalcs m_shooterAimingCalcs = new ShooterAimingCalcs();
-
   public final ShooterSub m_shooterSub = new ShooterSub(m_shooterAimingCalcs, m_drivetrainSub);
 
   private SendableChooser<Command> m_Chooser = new SendableChooser<>();
@@ -113,9 +111,8 @@ public class RobotContainer {
     m_intakeSub.setDefaultCommand(new HoldIntakeCmd(m_intakeSub));
   }
 
-
+  // Commands that path planner needs to use
   private void registerNameCommand() {
-    // TODO: Add commands that PathPlanner needs access to here
     NamedCommands.registerCommand("IntakeDeployCmd",
         new IntakeSetPositionCmd(Constants.Intake.kDeployOutAngleDeg, Constants.Intake.kDeployDeployVoltage,
             m_intakeSub));
@@ -145,7 +142,7 @@ public class RobotContainer {
     ////////////////////////////// Driver Buttons //////////////////////////////
     // Driver A
     m_driverController.a()
-        .toggleOnTrue(new RunIntakeAgitation(m_intakeSub, m_driverController));//.onTrue(new IntakeBumpLiftCmd(m_intakeSub));
+        .toggleOnTrue(new RunIntakeAgitation(m_intakeSub, m_driverController));
 
     // Driver B
     m_driverController.b()
@@ -167,12 +164,6 @@ public class RobotContainer {
           m_shooterSub.setTargetFlywheelVelocity(66.0);
           m_aimLocked = true;
         }), m_aimLockedSupplier));
-    // m_driverController.y().onTrue(
-    //     new InstantCommand(() -> m_shooterSub.setTargetPitchAngle(m_shooterAimingCalcs
-    //         .getInterpolatedPitchAngle(m_shooterAimingCalcs.getDistanceToHub(m_drivetrainSub.getPose()))))
-    //             .andThen(new InstantCommand(
-    //                 () -> m_shooterSub.setTargetFlywheelVelocity(m_shooterAimingCalcs.getInterpolatedFlywheelVelocity(
-    //                     m_shooterAimingCalcs.getDistanceToHub(m_drivetrainSub.getPose()))))));
 
     // Driver Left Bumper
     m_driverController.leftBumper().onTrue(new InstantCommand(() -> m_intakeSub.setBeltVoltage(0.0), m_intakeSub));
@@ -203,20 +194,15 @@ public class RobotContainer {
     m_driverController.povUp().onTrue(new InstantCommand(
         () -> m_shooterSub.setTargetFlywheelVelocity(SmartDashboard.getNumber("Set Sht Fly Vel Rps", 0.0))));
 
-    // m_driverController.povUp().whileTrue(new StartEndCommand(() -> {
-    //   m_shooterSub.setTargetYawAngle(180.0);
-    //   m_shooterSub.setTargetPitchAngle(24.0);
-    //   m_shooterSub.setTargetFlywheelVelocity(66.0);
-    // }, () -> m_shooterSub.getYawAngleDeg(), m_shooterSub)); // The end of the command is dumb so that we still require the shooterSub
-
     // Driver POV Right
-    //m_driverController.povRight().;
+    // m_driverController.povRight().;
 
     // Driver POV Down
     m_driverController.povDown().onTrue(
         new InstantCommand(() -> m_shooterSub.setTargetPitchAngle(SmartDashboard.getNumber("Set Ptc Pos", 0.0))));
 
     // Driver POV Left
+    // m_driverController.povLeft().;
 
 
     // Driver Left Stick
@@ -312,17 +298,13 @@ public class RobotContainer {
           m_shooterSub.disableYawAutomation();
           m_shooterSub.unsetYawEncoder();
         }));
-
-
   }
 
   public Command getAutonomousCommand() {
     return m_Chooser.getSelected();
   }
 
-  /*
-   * Create a list of auto period action choices+
-   */
+  /* Create a list of auto period action choices+ */
   void autoChooserSetup() {
     m_Chooser.addOption("Right, Middle, Depot", new PathPlannerAuto("Right, Middle, Depot"));
     m_Chooser.addOption("Centre and Depot Scoring Auto", new PathPlannerAuto("Centre and Depot Scoring Auto"));
@@ -331,7 +313,6 @@ public class RobotContainer {
     m_Chooser.addOption("Just Shoot", new PathPlannerAuto("Just Shoot"));
     m_Chooser.addOption("new rs", new PathPlannerAuto("new rs"));
     m_Chooser.addOption("new ls", new PathPlannerAuto("new ls"));
-
 
     SmartDashboard.putData("Auto Choices", m_Chooser);
   }
@@ -359,8 +340,6 @@ public class RobotContainer {
   }
 
   public Command vibrate(Integer duration) {
-    //return new Command(()-> vibrateFeedback(duration));
-    //return new StartEndCommand(null, null, null)
     return new InstantCommand(() -> vibrateFeedback(duration)); //Maybe wrong subsystem for drivetrain
   }
 

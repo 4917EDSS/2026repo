@@ -46,15 +46,7 @@ public class IntakeSub extends SubsystemBase {
   private double m_deployKG;
 
   /** Creates a new IntakeSub. */
-  public IntakeSub() { // Motor Configs need to be tested
-    // m_deployPidController.setTolerance(Constants.Intake.kDeployToleranceDeg);
-    // SparkMaxConfig deployMotorConfig = new SparkMaxConfig();
-    // deployMotorConfig
-    //     .inverted(false) // Set to true to invert the forward motor direction
-    //     .smartCurrentLimit(100) // Current limit in amps
-    //     .idleMode(IdleMode.kCoast).encoder
-    //         .positionConversionFactor(Constants.Intake.kDeployEncoderToDegConversionFactor)
-    //         .velocityConversionFactor(Constants.Intake.kDeployEncoderToDegConversionFactor / 60);
+  public IntakeSub() {
 
     TalonFXConfigurator talonFXConfigurator = m_deployMotor.getConfigurator();
     TalonFXConfigurator beltTalonFXConfigurator = m_beltMotor.getConfigurator();
@@ -77,29 +69,19 @@ public class IntakeSub extends SubsystemBase {
     talonFXConfigurator.apply(outputConfigs);
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////
+    //This is the second configurator
+
     CurrentLimitsConfigs beltLimitConfigs = new CurrentLimitsConfigs();
     beltLimitConfigs.StatorCurrentLimit = Constants.Intake.kBeltMaxCurrent;
     beltLimitConfigs.StatorCurrentLimitEnable = true;
     beltTalonFXConfigurator.apply(beltLimitConfigs);
 
-    // This is how you can set a deadband, invert the motor rotoation and set brake/coast
+    // This is how you can set a deadband, invert the motor rotation and set brake/coast
     MotorOutputConfigs beltOutputConfigs = new MotorOutputConfigs();
     beltOutputConfigs.DutyCycleNeutralDeadband = 0.02; // Ignore values below 2%
     beltOutputConfigs.Inverted = InvertedValue.CounterClockwise_Positive; // Invert = Clockwise
     beltOutputConfigs.NeutralMode = NeutralModeValue.Coast;
     beltTalonFXConfigurator.apply(beltOutputConfigs);
-
-    // Save the configuration to the motor
-    // Only persist parameters when configuring the motor on start up as this
-    // operation can be slow
-
-    // SparkMaxConfig beltMotorConfig = new SparkMaxConfig();
-    // beltMotorConfig
-    //     .inverted(false) // Set to true to invert the forward motor direction
-    //     .smartCurrentLimit(60) // Current limit in amps
-    //     .idleMode(IdleMode.kCoast);
-
-    // m_beltMotor.configure(beltMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
   }
 
   public void init() {
@@ -197,21 +179,6 @@ public class IntakeSub extends SubsystemBase {
     // Make sure we don't exceed our maxiumum allowed power (in volts, up to 12V)
     MathUtil.clamp(totalVolts, -Constants.Intake.kDeployMaxVoltage, Constants.Intake.kDeployMaxVoltage);
 
-    // Sets 'safety zones' so that we don't bash into our limits
-    // if(currentAngle <= Constants.Intake.kDeployInAngleDeg + Constants.Intake.kDeploySafetyZoneSize
-    //     && totalVolts < -Constants.Intake.kDeploySafetyPower) {
-    //   totalVolts = -Constants.Intake.kDeploySafetyPower * 12;
-    // } else if(currentAngle >= Constants.Intake.kDeployOutAngleDeg - Constants.Intake.kDeploySafetyZoneSize
-    //     && totalVolts > Constants.Intake.kDeploySafetyPower) {
-    //   totalVolts = Constants.Intake.kDeploySafetyPower * 12;
-    // }
-
-    // If our power is negative and we are at the in limit, set the voltage to 0
-    // if(isAtInLimit() && totalVolts < 0.0) {
-    //totalVolts = 0.0;
-    // }
-
-    // We may need to apply a small amount of power to hold the intake in and out
 
     if(setPower) {
       setDeployVoltage(totalVolts);

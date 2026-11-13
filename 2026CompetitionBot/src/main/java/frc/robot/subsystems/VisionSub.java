@@ -39,7 +39,7 @@ public class VisionSub extends SubsystemBase {
 
   ShooterAimingCalcs m_shooterAimingCalcs = new ShooterAimingCalcs();
   LimelightHelpers.PoseEstimate mt2;
-  double m_previousTimestamp = 0.0;// Map<String, Double> m_previousTimestamps = Map.of(LEFT, 0.0);//, RIGHT, 0.0);
+  double m_previousTimestamp = 0.0;
   DrivetrainSub m_drivetrainSub = null;
 
   NetworkTable m_networkTableL = NetworkTableInstance.getDefault().getTable(LEFT);
@@ -118,7 +118,6 @@ public class VisionSub extends SubsystemBase {
   }
 
   public void init() {
-
     m_logger.info("Initializing VisionSub Subsystem");
     SmartDashboard.putData("FieldLLRight", m_fieldLLRight);
     SmartDashboard.putData("FieldLLLeft", m_fieldLLLeft);
@@ -175,8 +174,6 @@ public class VisionSub extends SubsystemBase {
     SmartDashboard.putNumber("Vi Tag Area", a);
     SmartDashboard.putNumber("Vi Pipeline", pipeline);
     SmartDashboard.putString("Vi Pipetype", pipetype);
-
-
     SmartDashboard.putNumber("Est Dist", m_shooterAimingCalcs.getDistanceToHub(getEstimatedPose()));
 
     chassisSpeeds = m_drivetrainSub.getRobotRelativeSpeeds();

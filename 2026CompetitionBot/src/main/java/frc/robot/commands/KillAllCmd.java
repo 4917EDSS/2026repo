@@ -45,8 +45,6 @@ public class KillAllCmd extends Command {
     m_hopperSub.disableEscalatorAutomation();
     m_hopperSub.setSingulatorVoltage(0.0);
     m_intakeSub.setBeltVoltage(0.0);
-
-
   }
 
   // Called every time the scheduler runs while the command is scheduled.

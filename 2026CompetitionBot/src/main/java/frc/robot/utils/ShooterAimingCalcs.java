@@ -183,6 +183,7 @@ public class ShooterAimingCalcs {
     return returns;
   }
 
+
   public double[] calculationsInMotion(Pose2d turret, Pose2d centre, Pose2d target, ChassisSpeeds velocity,
       double turretYaw,
       boolean isLobbing) {

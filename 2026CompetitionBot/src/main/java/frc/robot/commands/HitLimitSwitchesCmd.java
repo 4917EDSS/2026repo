@@ -19,7 +19,6 @@ public class HitLimitSwitchesCmd extends Command {
   public HitLimitSwitchesCmd(ShooterSub shooterSub) {
     m_shooterSub = shooterSub;
 
-
     addRequirements(shooterSub);
   }
 
@@ -31,11 +30,10 @@ public class HitLimitSwitchesCmd extends Command {
 
     m_shooterSub.disablePitchAutomation();
     m_shooterSub.disableYawAutomation();
-    m_shooterSub.unsetYawEncoder(); // unset the yaw encoder
+    m_shooterSub.unsetYawEncoder();
 
     m_shooterSub.setPitchVoltage(-1.2);
     m_shooterSub.setYawVoltage(2.4);
-
   }
 
   // Called every time the scheduler runs while the command is scheduled.

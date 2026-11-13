@@ -21,8 +21,6 @@ public class DriveToPoseCmd extends Command {
   private DrivetrainSub m_drivetrainSub;
   private Pose2d m_targetPose;
   private Pose2d m_currentPose;
-  private Pose2d m_previousPose;
-  private Transform2d m_poseDifference;
 
   private Transform2d m_error;
 
@@ -30,9 +28,9 @@ public class DriveToPoseCmd extends Command {
       .withDriveRequestType(DriveRequestType.Velocity).withForwardPerspective(ForwardPerspectiveValue.BlueAlliance);
 
   private final double m_driveP = 1.0;
-  private final double m_driveD = 0.0;
+  //  private final double m_driveD = 0.0;
   private final double m_rotP = 0.03;
-  private final double m_rotD = 0.0;
+  //  private final double m_rotD = 0.0;
 
   private final double m_feedforward = 0.1;
   private final double m_rotationalFeedForward = 0.0;
@@ -65,11 +63,8 @@ public class DriveToPoseCmd extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    m_previousPose = m_currentPose;
 
     m_currentPose = m_drivetrainSub.getState().Pose;
-
-    m_poseDifference = m_previousPose.minus(m_currentPose);
 
     m_error = new Transform2d(m_targetPose.getX() - m_currentPose.getX(), m_targetPose.getY() - m_currentPose.getY(),
         m_targetPose.getRotation().minus(m_currentPose.getRotation()));

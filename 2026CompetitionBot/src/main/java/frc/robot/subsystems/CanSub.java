@@ -75,8 +75,6 @@ public class CanSub extends SubsystemBase {
           CANJNI.FRCNetCommCANSessionMuxReceiveMessage(targetedMessageID.asIntBuffer(), 0xFFFFFFC0, timeStamp), 0,
           m_data_buffer, 0, m_data_buffer.length);
 
-      //m_do0.set(!m_do0.get());
-
       if((m_data_buffer != null) && (timeStamp != null)) {
         if(m_data_buffer.length >= 2) {
           int msb = m_data_buffer[0];
@@ -90,7 +88,6 @@ public class CanSub extends SubsystemBase {
           }
 
           m_sensor1 = (msb << 8) + lsb;
-          //System.out.println(m_sensor1);
 
           if(m_data_buffer.length >= 4) {
 
@@ -105,7 +102,6 @@ public class CanSub extends SubsystemBase {
             }
 
             m_sensor2 = (msb1 << 8) + lsb1;
-            //System.out.println(m_sensor2);
           }
 
         }
